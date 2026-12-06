@@ -6,8 +6,8 @@ cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
 DEST="content/sample"
 mkdir -p "$DEST"
 
-# Pin the Khronos assets to the versions this project originally used.
-KHRONOS_REV="5bad5aaa0bbb5d0f9cdc934e626f27d0df1e79b8"
+# Pin to the optimized Khronos revision (pixel-identical to the originals).
+KHRONOS_REV="8effe0d0d15650e58dcdc3ea310dae404d6a0b6c"
 KHRONOS_RAW="https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/${KHRONOS_REV}"
 
 fetch() {
