@@ -6,6 +6,10 @@ cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
 DEST="content/sample"
 mkdir -p "$DEST"
 
+# Pin the Khronos assets to the versions this project originally used.
+KHRONOS_REV="5bad5aaa0bbb5d0f9cdc934e626f27d0df1e79b8"
+KHRONOS_RAW="https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/${KHRONOS_REV}"
+
 fetch() {
 	local url="$1"
 	local output="$2"
@@ -21,11 +25,11 @@ fetch() {
 
 # Khronos glTF Sample Assets
 fetch \
-	"https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/AlphaBlendModeTest/glTF-Binary/AlphaBlendModeTest.glb" \
+	"$KHRONOS_RAW/Models/AlphaBlendModeTest/glTF-Binary/AlphaBlendModeTest.glb" \
 	"$DEST/AlphaBlendModeTest.glb"
 
 fetch \
-	"https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/DamagedHelmet/glTF-Binary/DamagedHelmet.glb" \
+	"$KHRONOS_RAW/Models/DamagedHelmet/glTF-Binary/DamagedHelmet.glb" \
 	"$DEST/damaged_helmet.glb"
 
 # Poly Haven HDRI
