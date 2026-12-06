@@ -6,4 +6,8 @@ SDL3-3.2.8-Windows-VC
 *.dll
 *.lib
 *.spv
+*.dxil
+
+# Downloaded sample assets (run fetch_samples.sh)
+content/sample/
 
