@@ -95,11 +95,11 @@ gfx_create :: proc(
 	gfx.compiler = shaderc.compiler_initialize()
 	gfx.window_format = window.format
 
-	gfx.mesh_shader = shader_load_file(&gfx, "Content/Shaders/3d/basic", {0, 0, 0, 2}, {4, 0, 0, 2})
+	gfx.mesh_shader = shader_load_file(&gfx, "content/shaders/3d/basic", {0, 0, 0, 2}, {4, 0, 0, 2})
 	gfx.line_shader = gfx_make_line_shader(&gfx)
 	gfx.env_shader = gfx_make_env_shader(&gfx)
 
-	linear_to_screen_shader := shader_load_file(&gfx, "Content/Shaders/ui/linear_to_screen", {0, 0, 0, 0}, {1, 0, 0, 0})
+	linear_to_screen_shader := shader_load_file(&gfx, "content/shaders/ui/linear_to_screen", {0, 0, 0, 0}, {1, 0, 0, 0})
 
 	color_target_desc := []SDL.GPUColorTargetDescription{{
 		format = gfx.window_format
@@ -248,7 +248,7 @@ gfx_make_mesh_pipeline :: proc(
 
 gfx_make_line_shader :: proc(gfx: ^Gfx) -> Pipeline {
 
-	base_path := "Content/Shaders/3d/line"
+	base_path := "content/shaders/3d/line"
 	shader_vert, shader_frag := LoadShader(gfx, base_path, {0, 0, 0, 3}, {1, 0, 0, 0})
 	defer SDL.ReleaseGPUShader(gfx.gpu, shader_vert)
 	defer SDL.ReleaseGPUShader(gfx.gpu, shader_frag)
@@ -296,7 +296,7 @@ gfx_make_line_shader :: proc(gfx: ^Gfx) -> Pipeline {
 }
 
 gfx_make_env_shader :: proc(gfx: ^Gfx) -> Pipeline {
-	base_path := "Content/Shaders/3d/env"
+	base_path := "content/shaders/3d/env"
 	shader_vert, shader_frag := LoadShader(gfx, base_path, {0, 0, 0, 1}, {1, 0, 0, 0})
 	defer SDL.ReleaseGPUShader(gfx.gpu, shader_vert)
 	defer SDL.ReleaseGPUShader(gfx.gpu, shader_frag)

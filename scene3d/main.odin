@@ -109,7 +109,7 @@ main :: proc () {
 	last_ticks: u64 = SDL.GetTicksNS()
 
 /*
-	hdr_path: cstring = "Content/sample/empty_play_room_4k.exr"
+	hdr_path: cstring = "content/sample/empty_play_room_4k.exr"
 	log.info("hdr IMG.Load")
 	exr_ctx: exr.context_t
 	result := exr.start_read(&exr_ctx, hdr_path, nil)
@@ -191,7 +191,7 @@ main :: proc () {
 	}	
 	*/
 
-	hdr_path: cstring = "Content/sample/empty_play_room_1k.hdr"
+	hdr_path: cstring = "content/sample/empty_play_room_1k.hdr"
 	hdr_size: [2]c.int
 	hdr_channels: c.int
 	hdr_pixels := ([^][4]f32)(stbi.loadf(hdr_path, &hdr_size.x, &hdr_size.y, &hdr_channels, 4))
@@ -221,8 +221,8 @@ main :: proc () {
 
 
 
-	//scene_path :cstring= "Content/sample/AlphaBlendModeTest.glb"
-	scene_path :cstring= "Content/sample/damaged_helmet.glb"
+	//scene_path :cstring= "content/sample/AlphaBlendModeTest.glb"
+	scene_path :cstring= "content/sample/damaged_helmet.glb"
 	scene, mesh_instances := scene_load(scene_path, gfx)
 
 	pitch := f32(math.TAU / 12)

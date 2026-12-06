@@ -34,7 +34,7 @@ DrawContext :: struct {
 
 ui_load_pipelines :: proc(gfx: ^Gfx, window: ^WindowData) {
 
-	ui_rect_shader_vert, ui_rect_shader_frag := LoadShader(gfx, "Content/Shaders/ui/rect", {0, 0, 0, 1}, {0, 0, 0, 1})
+	ui_rect_shader_vert, ui_rect_shader_frag := LoadShader(gfx, "content/shaders/ui/rect", {0, 0, 0, 1}, {0, 0, 0, 1})
 
 	color_target_desc := []SDL.GPUColorTargetDescription{{
 		format = gfx.window_format
@@ -54,7 +54,7 @@ ui_load_pipelines :: proc(gfx: ^Gfx, window: ^WindowData) {
 	SDL.ReleaseGPUShader(gpu_device, ui_rect_shader_vert)
 	SDL.ReleaseGPUShader(gpu_device, ui_rect_shader_frag)
 
-	ui_rect_tex_shader_vert, ui_rect_tex_shader_frag := LoadShader(gfx, "Content/Shaders/ui/rect_tex", {0, 0, 0, 1}, {1, 0, 0, 1})
+	ui_rect_tex_shader_vert, ui_rect_tex_shader_frag := LoadShader(gfx, "content/shaders/ui/rect_tex", {0, 0, 0, 1}, {1, 0, 0, 1})
 
 	color_target_desc_tex := []SDL.GPUColorTargetDescription{
 		{
